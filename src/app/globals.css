@@ -330,6 +330,30 @@ main[id] {
   flex-wrap: wrap;
   gap: 9px;
 }
+.hero-resume,
+.contact-email .button {
+  transition:
+    background-color 180ms,
+    color 180ms,
+    border-color 180ms,
+    box-shadow 180ms,
+    transform 180ms;
+}
+.hero-resume:hover,
+.contact-email .button:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-resume:hover {
+    transform: translateY(-2px);
+  }
+}
+@media (max-width: 420px) {
+  .hero-actions:has(.hero-resume) > .button {
+    width: 100%;
+  }
+}
 .socials {
   display: flex;
   align-items: center;
@@ -1333,24 +1357,71 @@ main[id] {
   color: var(--muted);
   max-width: 58ch;
 }
-.contact-links,
-.copy-group {
+.contact-links {
   display: flex;
   flex-wrap: wrap;
   gap: 9px;
   align-items: center;
   margin-top: 22px;
 }
-.contact-links .copy-group {
-  margin: 0;
+.contact-email {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  max-width: 100%;
 }
-.contact .copy-status {
-  margin: 0;
-  width: 100%;
-  font-size: 0.86rem;
+.contact-email-link {
+  min-width: 0;
+  text-align: left;
 }
-.copy-status:empty {
-  display: none;
+.contact-email-link span {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 420px) {
+  .contact-email-link {
+    gap: 7px;
+    padding-inline: 10px;
+  }
+}
+.contact-copy {
+  position: relative;
+  flex: none;
+}
+.contact-copy .button {
+  min-height: 46px;
+}
+.contact-copy .button:hover,
+.contact-copy .button[data-copied="true"] {
+  color: var(--accent-text);
+}
+.copy-status {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: calc(100% + 6px);
+  width: max-content;
+  max-width: min(220px, 68vw);
+  padding: 3px 7px;
+  border: 1px solid var(--accent-line);
+  border-radius: 7px;
+  background: var(--card);
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  line-height: 1.25;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(3px);
+  transition:
+    opacity 180ms,
+    transform 180ms;
+}
+.copy-status[data-state] {
+  opacity: 1;
+  transform: translateY(0);
+}
+.copy-status[data-state="failed"] {
+  color: var(--muted);
 }
 
 .site-footer {

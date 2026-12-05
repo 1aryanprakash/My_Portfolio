@@ -29,6 +29,8 @@ export const profile: Profile = {
   githubUsername: "1aryanprakash",
   github: "https://github.com/1aryanprakash",
   linkedin: "https://www.linkedin.com/in/aryan-prakash24/",
+  email: "aryanprakashbnp@gmail.com",
+  resume: "/resume/aryan-prakash.pdf",
   about: [
     "I'm a Computer Science undergraduate at GLA University with a strong interest in software engineering, backend development, and algorithmic problem-solving.",
     "I enjoy designing REST APIs and building full-stack applications with relational and NoSQL databases. My current focus is understanding data consistency, concurrency, and the trade-offs that come with scaling a system.",

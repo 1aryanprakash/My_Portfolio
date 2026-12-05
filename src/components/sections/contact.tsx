@@ -5,30 +5,40 @@ import { buttonVariants } from "@/components/ui/button";
 import { CopyEmail } from "@/components/ui/copy-email";
 
 export function Contact() {
+  const email = profile.email;
+  const domainStart = email?.lastIndexOf("@") ?? -1;
+
   return (
     <section className="shell section" id="contact" tabIndex={-1}>
       <div className="contact">
         <h2>Let&apos;s Build Something Together</h2>
         <p>{profile.contact}</p>
         <div className="contact-links">
-          {profile.email && (
-            <>
+          {email && (
+            <div className="contact-email">
               <a
-                href={`mailto:${profile.email}`}
-                className={buttonVariants({ variant: "primary" })}
+                href={`mailto:${email}`}
+                className={buttonVariants({
+                  variant: "primary",
+                  className: "contact-email-link",
+                })}
               >
-                <Mail size={16} />
-                {profile.email}
+                <Mail size={16} aria-hidden="true" />
+                <span>
+                  {email.slice(0, domainStart)}
+                  <wbr />
+                  {email.slice(domainStart)}
+                </span>
               </a>
-              <CopyEmail email={profile.email} />
-            </>
+              <CopyEmail email={email} />
+            </div>
           )}
           <a
             href={profile.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             className={buttonVariants({
-              variant: profile.email ? "outline" : "primary",
+              variant: email ? "outline" : "primary",
             })}
           >
             <FaLinkedinIn aria-hidden="true" /> LinkedIn

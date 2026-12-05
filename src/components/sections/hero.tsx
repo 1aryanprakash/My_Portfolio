@@ -26,8 +26,15 @@ export function Hero() {
             Explore Projects <ArrowDown size={17} />
           </a>
           {profile.resume && (
-            <a className={buttonVariants()} href={profile.resume} download>
-              <Download size={17} /> Download Resume
+            <a
+              className={buttonVariants({
+                variant: "outline",
+                className: "hero-resume",
+              })}
+              href={profile.resume}
+              download
+            >
+              <Download size={17} aria-hidden="true" /> Download Resume
             </a>
           )}
         </div>
