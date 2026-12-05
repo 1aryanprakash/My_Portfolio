@@ -5,6 +5,7 @@ import { profile } from "@/data/portfolio";
 import { siteUrl } from "@/lib/site";
 import { Navigation } from "@/components/layout/navigation";
 import { Footer } from "@/components/layout/footer";
+import { InteractiveDotBackground } from "@/components/layout/interactive-dot-background";
 import { MotionProvider } from "@/components/animations/motion";
 import "./globals.css";
 
@@ -44,6 +45,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: bootTheme }} />
       </head>
       <body>
+        <InteractiveDotBackground />
         <div id="top" tabIndex={-1} />
         <a className="skip-link" href="#main-content">
           Skip to content

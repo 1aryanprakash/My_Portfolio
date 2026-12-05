@@ -15,6 +15,7 @@
   --line: #27272a;
   --hover: #1c1c20;
   --header-height: 68px;
+  --dot-matrix-spacing: 27px;
 }
 
 [data-theme="light"] {
@@ -42,11 +43,51 @@ html {
   scrollbar-gutter: stable;
 }
 body {
+  isolation: isolate;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.6;
+}
+.interactive-dot-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--text) 13%, transparent) 0.8px,
+    transparent 1.15px
+  );
+  background-size: var(--dot-matrix-spacing) var(--dot-matrix-spacing);
+}
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .interactive-dot-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background-image: radial-gradient(
+      circle at center,
+      var(--accent) 0.85px,
+      color-mix(in srgb, var(--accent) 30%, transparent) 1.3px,
+      transparent 3.4px
+    );
+    background-size: var(--dot-matrix-spacing) var(--dot-matrix-spacing);
+    mask-image: radial-gradient(
+      circle 220px at var(--dot-x, 50%) var(--dot-y, 50%),
+      #000 0%,
+      rgb(0 0 0 / 76%) 26%,
+      rgb(0 0 0 / 34%) 56%,
+      rgb(0 0 0 / 9%) 80%,
+      transparent 100%
+    );
+    transition: opacity 220ms ease-out;
+  }
+  .interactive-dot-background[data-active="true"]::after {
+    opacity: 1;
+  }
 }
 button,
 a {
@@ -336,7 +377,7 @@ main[id] {
   object-position: center 35%;
 }
 .identity-art,
-.identity-grid {
+.identity-dots {
   position: absolute;
   inset: 0;
 }
@@ -351,11 +392,13 @@ main[id] {
     #0c1512 78%
   );
 }
-.identity-grid {
-  background:
-    linear-gradient(#508e7627 1px, transparent 1px),
-    linear-gradient(90deg, #508e7627 1px, transparent 1px);
-  background-size: 30px 30px;
+.identity-dots {
+  background-image: radial-gradient(
+    circle at center,
+    #a2e7ca28 0.8px,
+    transparent 1.15px
+  );
+  background-size: var(--dot-matrix-spacing) var(--dot-matrix-spacing);
   mask-image: radial-gradient(ellipse, #000 30%, transparent 82%);
   z-index: -1;
 }
@@ -562,10 +605,12 @@ main[id] {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(#eeeeee20 1px, transparent 1px),
-    linear-gradient(90deg, #eeeeee20 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: radial-gradient(
+    circle at center,
+    #eeeeee20 0.8px,
+    transparent 1.15px
+  );
+  background-size: var(--dot-matrix-spacing) var(--dot-matrix-spacing);
   mask-image: radial-gradient(ellipse, black, transparent 77%);
 }
 .project-cover-inner {

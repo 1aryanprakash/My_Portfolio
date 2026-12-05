@@ -45,7 +45,7 @@ export function Hero() {
           />
         ) : (
           <div className="identity-art" aria-hidden="true">
-            <div className="identity-grid" />
+            <div className="identity-dots" />
             <div className="identity-ring identity-ring-outer" />
             <div className="identity-ring identity-ring-inner" />
             <div className="identity-axis identity-axis-x" />
