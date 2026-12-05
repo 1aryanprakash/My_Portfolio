@@ -1,6 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { leetcode } from "@/data/coding";
+import { cacheActivity } from "@/lib/activity-cache";
 import { activityPeriod, rollingDates, utcDate } from "@/lib/activity-calendar";
 import { ActivityFetchError, fetchActivityGraphQL } from "@/lib/activity-http";
 
@@ -65,7 +66,7 @@ function parseCalendar(
   return days;
 }
 
-export async function fetchLeetCodeActivity() {
+async function fetchLeetCodeActivity() {
   const now = new Date();
   const { start, end } = activityPeriod(now);
   const first = Number(start.slice(0, 4));
@@ -126,11 +127,8 @@ export async function fetchLeetCodeActivity() {
   };
 }
 
-export async function getLeetCodeActivity() {
-  try {
-    const data = await fetchLeetCodeActivity();
-    return { data, fetchedAt: new Date().toISOString() };
-  } catch {
-    return null;
-  }
-}
+export const getLeetCodeActivity = cacheActivity(
+  "leetcode",
+  leetcode.username,
+  fetchLeetCodeActivity,
+);

@@ -69,7 +69,8 @@ export async function fetchActivityGraphQL(
       response.status === 429 ||
       (response.status === 403 &&
         (response.headers.has("retry-after") ||
-          response.headers.get("x-ratelimit-remaining") === "0"))
+          response.headers.get("x-ratelimit-remaining") === "0" ||
+          /rate limit/i.test(await response.text())))
     ) {
       throw new ActivityFetchError("rate-limited", retryAt(response));
     }

@@ -1,6 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { profile } from "@/data/portfolio";
+import { cacheActivity } from "@/lib/activity-cache";
 import { activityPeriod, type ActivityLevel } from "@/lib/activity-calendar";
 import { ActivityFetchError, fetchActivityGraphQL } from "@/lib/activity-http";
 
@@ -55,7 +56,7 @@ const query = `query PortfolioContributions($login: String!, $from: DateTime!, $
   }
 }`;
 
-export async function fetchGitHubActivity() {
+async function fetchGitHubActivity() {
   const token = process.env.GITHUB_TOKEN?.trim();
   if (!token) throw new ActivityFetchError("unavailable");
   const now = new Date();
@@ -106,11 +107,12 @@ export async function fetchGitHubActivity() {
   return { publicRepositories: repositories.totalCount, days };
 }
 
-export async function getGitHubActivity() {
-  try {
-    const data = await fetchGitHubActivity();
-    return { data, fetchedAt: new Date().toISOString() };
-  } catch {
-    return null;
-  }
+const load = cacheActivity(
+  "github",
+  profile.githubUsername,
+  fetchGitHubActivity,
+);
+
+export function getGitHubActivity() {
+  return process.env.GITHUB_TOKEN?.trim() ? load() : Promise.resolve(null);
 }

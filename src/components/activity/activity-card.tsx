@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import { buttonVariants } from "@/components/ui/button";
+import { isActivityStale } from "@/lib/activity-cache";
 import { activityStatistics, type ActivityDay } from "@/lib/activity-calendar";
 
 type Platform = "GitHub" | "LeetCode";
@@ -70,6 +71,7 @@ export function ActivityCard({
           <time dateTime={fetchedAt}>
             {displayUpdated.format(new Date(fetchedAt))}
           </time>
+          {isActivityStale(fetchedAt) && " · Cached data may be outdated."}
         </p>
       )}
     </article>
@@ -115,7 +117,15 @@ export function calendarMetrics(
   return [
     { label: totalLabel, value: values.total },
     { label: "Active days", value: values.activeDays },
-    { label: "Current streak", value: values.currentStreak, suffix: "days" },
-    { label: "Longest streak", value: values.longestStreak, suffix: "days" },
+    {
+      label: "Current streak",
+      value: values.currentStreak,
+      suffix: values.currentStreak === 1 ? "day" : "days",
+    },
+    {
+      label: "Longest streak",
+      value: values.longestStreak,
+      suffix: values.longestStreak === 1 ? "day" : "days",
+    },
   ];
 }
