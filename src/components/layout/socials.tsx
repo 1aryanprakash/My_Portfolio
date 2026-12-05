@@ -1,6 +1,6 @@
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { SiLeetcode, SiGeeksforgeeks } from "react-icons/si";
-import { platforms } from "@/data/coding";
+import { leetcode, otherCodingProfiles } from "@/data/coding";
 import { profile } from "@/data/portfolio";
 
 export function Socials({
@@ -15,12 +15,14 @@ export function Socials({
       ? [
           {
             name: "LeetCode",
-            href: platforms.find(({ name }) => name === "LeetCode")?.url,
+            href: leetcode.url,
             icon: SiLeetcode,
           },
           {
             name: "GeeksforGeeks",
-            href: platforms.find(({ name }) => name === "GeeksforGeeks")?.url,
+            href: otherCodingProfiles.find(
+              ({ name }) => name === "GeeksforGeeks",
+            )?.url,
             icon: SiGeeksforgeeks,
           },
         ]

@@ -1,159 +1,83 @@
-import { ArrowUpRight } from "lucide-react";
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { leetcode, platforms, topics } from "@/data/coding";
-import { Reveal } from "@/components/animations/motion";
+import { ArrowUpRight } from "lucide-react";
+import {
+  ActivityCard,
+  ActivityLoading,
+  ActivityMetrics,
+  calendarMetrics,
+} from "@/components/activity/activity-card";
+import { ContributionHeatmap } from "@/components/activity/contribution-heatmap";
+import { DifficultyBreakdown } from "@/components/activity/difficulty-breakdown";
+import { leetcode, otherCodingProfiles, topics } from "@/data/coding";
+import { buildActivityCalendar } from "@/lib/activity-calendar";
 import { getLeetCodeActivity } from "@/lib/leetcode";
+import { GitHub, githubCard } from "./github";
 import { SectionHeading } from "./section-heading";
 
-function Difficulty({
-  counts,
-}: {
-  counts: NonNullable<(typeof platforms)[number]["difficulty"]>;
-}) {
-  const parts = [
-    { label: "Easy", value: counts.easy, className: "easy" },
-    { label: "Medium", value: counts.medium, className: "medium" },
-    { label: "Hard", value: counts.hard, className: "hard" },
-  ];
-  const sum = parts.reduce((total, part) => total + part.value, 0);
-  return (
-    <div>
-      {sum > 0 && (
-        <div className="difficulty" aria-hidden="true">
-          {parts
-            .filter(({ value }) => value > 0)
-            .map(({ label, value, className }) => (
-              <span key={label} className={className} style={{ flex: value }} />
-            ))}
-        </div>
-      )}
-      <ul className="difficulty-labels">
-        {parts.map(({ label, value }) => (
-          <li key={label}>
-            {label} {value}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+const leetCodeCard = {
+  id: "problem-solving",
+  platform: "LeetCode",
+  username: leetcode.username,
+  url: leetcode.url,
+} as const;
 
-async function LeetCodeSummary() {
+async function LeetCode() {
   await connection();
   const snapshot = await getLeetCodeActivity();
+  if (!snapshot) {
+    return (
+      <ActivityCard {...leetCodeCard}>
+        <p className="activity-note">
+          Live LeetCode statistics and submission history are unavailable.
+        </p>
+      </ActivityCard>
+    );
+  }
+  const { solved, ranking, difficulty, days } = snapshot.data;
+  const calendar = buildActivityCalendar(days, new Date());
+
   return (
-    <article className="panel panel-pad">
-      <h3>LeetCode</h3>
-      {snapshot ? (
-        <>
-          <dl className="metric-list">
-            <div>
-              <dt>Problems solved</dt>
-              <dd>{snapshot.data.solved}</dd>
-            </div>
-            {snapshot.data.ranking && (
-              <div>
-                <dt>Global ranking</dt>
-                <dd>{snapshot.data.ranking}</dd>
-              </div>
-            )}
-          </dl>
-          <Difficulty counts={snapshot.data.difficulty} />
-        </>
+    <ActivityCard {...leetCodeCard} fetchedAt={snapshot.fetchedAt}>
+      <ActivityMetrics
+        values={[
+          { label: "Unique problems solved", value: solved },
+          ...(ranking === null
+            ? []
+            : [{ label: "Global ranking", value: ranking }]),
+          ...calendarMetrics(calendar.days, "Submissions (365 days)"),
+        ]}
+      />
+      <DifficultyBreakdown counts={difficulty} />
+      {days.length > 0 ? (
+        <ContributionHeatmap
+          calendar={calendar}
+          platform="LeetCode"
+          unit="submission"
+        />
       ) : (
-        <p>Live LeetCode statistics are unavailable.</p>
+        <p className="activity-note">
+          LeetCode submission history is unavailable.
+        </p>
       )}
-      <a
-        href={leetcode.url}
-        className="text-link"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        View LeetCode profile <ArrowUpRight size={15} aria-hidden="true" />
-      </a>
-    </article>
+    </ActivityCard>
   );
 }
 
 export function Coding() {
   return (
-    <section className="shell section" id="problem-solving" tabIndex={-1}>
-      <Reveal>
-        <SectionHeading
-          label="Data structures & algorithms"
-          title="Problem Solving"
-          description="Competitive programming profiles and the topics I practice."
-        />
-        <div className="coding-grid">
-          <Suspense
-            fallback={
-              <div className="panel panel-pad" role="status">
-                Loading LeetCode statistics…
-              </div>
-            }
-          >
-            <LeetCodeSummary />
-          </Suspense>
-          {platforms
-            .filter(
-              (platform) =>
-                platform.name !== "LeetCode" &&
-                (platform.url ||
-                  platform.solved !== undefined ||
-                  platform.rating !== undefined ||
-                  platform.streak !== undefined ||
-                  platform.difficulty),
-            )
-            .map(
-              ({ name, url, solved, difficulty, rating, streak, updated }) => (
-                <article className="panel panel-pad" key={name}>
-                  <h3>{name}</h3>
-                  {(solved !== undefined ||
-                    rating !== undefined ||
-                    streak !== undefined) && (
-                    <dl className="metric-list">
-                      {solved !== undefined && (
-                        <div>
-                          <dt>Problems solved</dt>
-                          <dd>{solved}</dd>
-                        </div>
-                      )}
-                      {rating !== undefined && (
-                        <div>
-                          <dt>Contest rating</dt>
-                          <dd>{rating}</dd>
-                        </div>
-                      )}
-                      {streak !== undefined && (
-                        <div>
-                          <dt>Streak</dt>
-                          <dd>{streak} days</dd>
-                        </div>
-                      )}
-                    </dl>
-                  )}
-                  {difficulty && <Difficulty counts={difficulty} />}
-                  {updated && (
-                    <p className="timestamp">
-                      Updated <time dateTime={updated}>{updated}</time>
-                    </p>
-                  )}
-                  {url && (
-                    <a
-                      href={url}
-                      className="text-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      View {name} profile{" "}
-                      <ArrowUpRight size={15} aria-hidden="true" />
-                    </a>
-                  )}
-                </article>
-              ),
-            )}
-        </div>
+    <section className="shell section" id="coding-activity" tabIndex={-1}>
+      <SectionHeading
+        title="Coding Activity & Consistency"
+        description="Tracking my development journey and problem-solving practice through real GitHub and LeetCode activity."
+      />
+      <div className="activity-stack">
+        <Suspense fallback={<ActivityLoading {...githubCard} />}>
+          <GitHub />
+        </Suspense>
+        <Suspense fallback={<ActivityLoading {...leetCodeCard} />}>
+          <LeetCode />
+        </Suspense>
         <article className="panel panel-pad topic-panel">
           <h3>Practiced topics</h3>
           <ul className="chips">
@@ -163,8 +87,23 @@ export function Coding() {
               </li>
             ))}
           </ul>
+          {otherCodingProfiles.map(
+            ({ name, url }) =>
+              url && (
+                <a
+                  key={name}
+                  href={url}
+                  className="text-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View {name} profile{" "}
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              ),
+          )}
         </article>
-      </Reveal>
+      </div>
     </section>
   );
 }

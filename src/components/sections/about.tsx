@@ -11,12 +11,9 @@ import { FaGithub } from "react-icons/fa";
 import { Reveal } from "@/components/animations/motion";
 import { education } from "@/data/education";
 import { experience } from "@/data/experience";
-import { platforms } from "@/data/coding";
 import { profile } from "@/data/portfolio";
 import { projects } from "@/data/projects";
 import { SectionHeading } from "./section-heading";
-
-const verifiedCounts = platforms.filter(({ solved }) => solved !== undefined);
 
 export function About() {
   return (
@@ -69,13 +66,7 @@ export function About() {
                 <Code2 size={16} /> Problem solving
               </h3>
               <p>
-                {verifiedCounts.length ? (
-                  verifiedCounts
-                    .map(({ name, solved }) => `${name} · ${solved} solved`)
-                    .join(" / ")
-                ) : (
-                  <a href="#problem-solving">DSA topics and coding profiles</a>
-                )}
+                <a href="#problem-solving">LeetCode and practice topics</a>
               </p>
             </article>
             <article className="panel">
