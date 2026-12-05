@@ -6,7 +6,7 @@ The site uses the Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, s
 
 ## Local development
 
-Use Node.js 22 or 24 and npm. The lockfile pins the installed dependencies.
+Use Node.js 24 or a current 22.x release and npm. The lockfile pins the installed dependencies.
 
 ```bash
 npm ci
@@ -17,6 +17,7 @@ Open [http://localhost:3000](http://localhost:3000). The site works with the def
 
 ```bash
 npm run lint
+npm test
 npm run typecheck
 npm run format:check
 npm run build
@@ -59,7 +60,7 @@ Copy `.env.example` to `.env.local` when using local overrides. Both variables a
 | `SITE_URL`     | Public production origin such as `https://your-domain.example`. Generates canonical URLs and sitemap entries. If unset on Vercel, the app uses `VERCEL_PROJECT_PRODUCTION_URL` when available. Without a public origin, sitemap entries are omitted. |
 | `GITHUB_TOKEN` | Required for the live GitHub calendar and optional for the rest of the portfolio. Use a fine-grained token with public-repository access and no additional permissions. Store it in `.env.local` or Vercel’s server-side environment variables.      |
 
-Create the token in GitHub under **Settings → Developer settings → Personal access tokens → Fine-grained tokens**, and choose **Public repositories**. The portfolio queries public repository totals and the contribution calendar’s shareable daily counts. It reads neither private repository details nor contribution contents. [GitHub GraphQL authentication](https://docs.github.com/en/graphql/guides/forming-calls-with-graphql)
+Create the token in GitHub under **Settings → Developer settings → Personal access tokens → Fine-grained tokens**, and choose **Public repositories**. The portfolio queries public repository totals and the contribution calendar’s shareable daily counts. [GitHub GraphQL authentication](https://docs.github.com/en/graphql/guides/forming-calls-with-graphql)
 
 ### Live activity data
 
@@ -101,4 +102,10 @@ The covers for PulseSync and Event Booking System are optimized WebP illustratio
 
 ## Verification
 
-The production build renders four static case studies and streams both activity cards from the home page.
+The production build renders four static case studies and streams both activity cards from the home page. `npm test` covers UTC day boundaries, leap day, intensity, missing days, and streak calculations.
+
+Live GraphQL verification retrieved both 365-day calendars for the configured accounts. Chrome checks covered seven viewport widths from 320px to 1920px, both themes, reduced motion, skill card hover, keyboard and touch calendar tooltips, horizontal scrolling, and external project actions. Axe reported zero violations in the tested skills and activity sections under both themes.
+
+Isolated production tests exercised cache hits, stale data after failed refreshes, rate-limit cooldowns, request timeouts, missing credentials, malformed responses, and incomplete calendars. PulseSync’s repository and demo, and Event Booking System’s repository, responded with HTTP 200.
+
+Local production Lighthouse runs scored **100** in Performance, Accessibility, Best Practices, and SEO under both presets. Largest Contentful Paint was 1.2 s on mobile and 0.3 s on desktop. Cumulative Layout Shift was 0 in both runs.

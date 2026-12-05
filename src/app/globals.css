@@ -1106,6 +1106,15 @@ main[id] {
   align-self: center;
   white-space: nowrap;
 }
+.activity-weekday {
+  position: sticky;
+  z-index: 2;
+  left: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+}
 .activity-day,
 .activity-legend i {
   border: 1px solid transparent;
@@ -1173,7 +1182,7 @@ main[id] {
 }
 .activity-tooltip {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   display: grid;
   gap: 4px;
   width: min(224px, calc(100% - 16px));
