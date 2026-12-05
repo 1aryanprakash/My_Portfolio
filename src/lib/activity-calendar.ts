@@ -32,13 +32,18 @@ export function activityLevel(count: number): ActivityLevel {
   return 4;
 }
 
+export function rollingDates(start: string) {
+  const first = Date.parse(start);
+  return Array.from({ length: 365 }, (_, index) =>
+    utcDate(new Date(first + index * dayMilliseconds)),
+  );
+}
+
 export function buildActivityCalendar(recorded: RecordedDay[], now: Date) {
   const { start, end } = activityPeriod(now);
-  const first = Date.parse(start);
-  const offset = new Date(first).getUTCDay();
+  const offset = new Date(start).getUTCDay();
   const byDate = new Map(recorded.map((day) => [day.date, day]));
-  const days: ActivityDay[] = Array.from({ length: 365 }, (_, index) => {
-    const date = utcDate(new Date(first + index * dayMilliseconds));
+  const days: ActivityDay[] = rollingDates(start).map((date) => {
     const day = byDate.get(date);
     return day
       ? {

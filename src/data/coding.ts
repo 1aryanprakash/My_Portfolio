@@ -1,5 +1,10 @@
 import { z } from "zod";
 
+export const leetcode = {
+  username: "aryan_prakash",
+  url: "https://leetcode.com/u/aryan_prakash/",
+};
+
 const verifiedCount = z.number().int().nonnegative();
 const platform = z.object({
   name: z.enum(["LeetCode", "GeeksforGeeks", "Codeforces"]),
@@ -16,7 +21,7 @@ const platform = z.object({
 export const platforms = z
   .array(platform)
   .parse([
-    { name: "LeetCode" },
+    { name: "LeetCode", url: leetcode.url },
     { name: "GeeksforGeeks" },
     { name: "Codeforces", url: "https://codeforces.com/profile/aryan_prakash" },
   ]);
