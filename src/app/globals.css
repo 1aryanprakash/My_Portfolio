@@ -600,11 +600,6 @@ main[id] {
   --cover-center: #233855;
   --cover-edge: #0b1221;
 }
-.project-cover-salon {
-  --cover-color: #ffc2d5;
-  --cover-center: #442a38;
-  --cover-edge: #1c1118;
-}
 .project-body {
   display: flex;
   flex: 1;
@@ -958,9 +953,6 @@ main[id] {
 .education-card .metric-list {
   margin: 0;
 }
-.achievements-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
 .achievement {
   position: relative;
 }
@@ -1152,9 +1144,6 @@ main[id] {
   .projects {
     padding-top: 42px;
   }
-  .achievements-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .footer-main {
     grid-template-columns: 1fr auto;
   }
@@ -1256,6 +1245,7 @@ main[id] {
   }
   .project-grid,
   .coding-grid,
+  .achievements-grid,
   .github-grid,
   .case-body {
     grid-template-columns: 1fr;
@@ -1290,8 +1280,7 @@ main[id] {
   .brand {
     gap: 7px;
   }
-  .skills-grid,
-  .achievements-grid {
+  .skills-grid {
     grid-template-columns: 1fr;
   }
   .footer-main {

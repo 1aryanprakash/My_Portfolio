@@ -1,11 +1,5 @@
 import Image from "next/image";
-import {
-  AudioWaveform,
-  CalendarDays,
-  Link2,
-  Route,
-  Ticket,
-} from "lucide-react";
+import { AudioWaveform, Link2, Route, Ticket } from "lucide-react";
 import type { Project } from "@/types/portfolio";
 
 const coverIcons = {
@@ -13,7 +7,6 @@ const coverIcons = {
   booking: Ticket,
   freight: Route,
   links: Link2,
-  salon: CalendarDays,
 };
 
 export function ProjectCover({

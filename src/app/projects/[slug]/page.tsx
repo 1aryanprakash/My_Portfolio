@@ -117,7 +117,6 @@ export default async function ProjectPage({ params }: Props) {
           ["Technical trade-offs", about.tradeoffs],
           ["Security considerations", about.security],
           ["Scalability considerations", about.scaling],
-          ["Individual contributions", about.contributions],
         ].map(([title, content]) => (
           <section key={title} className="panel panel-pad">
             <h2>{title}</h2>
@@ -125,13 +124,30 @@ export default async function ProjectPage({ params }: Props) {
           </section>
         ))}
         <section className="panel panel-pad">
-          <h2>Current limitations</h2>
-          <DetailList items={about.limitations} />
+          <h2>Individual contributions</h2>
+          {project.role && (
+            <p className="mb-3">
+              <strong>{project.role}</strong>
+            </p>
+          )}
+          {Array.isArray(about.contributions) ? (
+            <DetailList items={about.contributions} />
+          ) : (
+            <p>{about.contributions}</p>
+          )}
         </section>
-        <section className="panel panel-pad">
-          <h2>Future improvements</h2>
-          <DetailList items={about.next} />
-        </section>
+        {about.limitations.length > 0 && (
+          <section className="panel panel-pad">
+            <h2>Current limitations</h2>
+            <DetailList items={about.limitations} />
+          </section>
+        )}
+        {about.next.length > 0 && (
+          <section className="panel panel-pad">
+            <h2>Future improvements</h2>
+            <DetailList items={about.next} />
+          </section>
+        )}
         {project.screenshots && project.screenshots.length > 0 && (
           <section className="panel panel-pad case-wide">
             <h2>Application screenshots</h2>

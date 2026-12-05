@@ -2,75 +2,76 @@ import type { Project } from "@/types/portfolio";
 
 export const projects: Project[] = [
   {
-    slug: "syncbeat",
-    name: "SyncBeat",
+    slug: "pulsesync",
+    name: "PulseSync",
     category: "Real-time full stack",
     summary:
-      "A collaborative music streaming application built around a shared, synchronized listening experience.",
+      "A real-time synchronized music streaming platform where users create listening rooms, listen in sync, manage shared queues, and interact with other participants.",
     stack: [
-      "React",
+      "React.js",
       "Node.js",
       "Express.js",
       "MongoDB",
       "Socket.IO",
       "Cloudinary",
+      "JWT",
+      "Vite",
     ],
     highlights: [
       "Synchronized playback",
       "Real-time rooms",
-      "Cloud media storage",
+      "Shared music queues",
     ],
-    status: "Team project",
+    status: "Team Project",
+    role: "Full Stack Developer — Music Library, Audio Streaming, and Application Shell",
     artwork: "audio",
-    repository: "https://github.com/1aryanprakash/SyncBeat",
+    repository: "https://github.com/IndSumit07/BTech_ICP_IA_06",
     cover: {
-      src: "/images/projects/syncbeat-artwork.webp",
+      src: "/images/projects/pulsesync-artwork.webp",
       alt: "Illustration of a lavender vinyl disc with concentric sound waves",
     },
     about: {
       problem:
-        "Independent music players can drift apart when users join a listening session late or experience different network delays.",
+        "Listeners in the same room need to hear the same track in sync while sharing a queue and interacting across devices.",
       solution:
-        "The server owns the room’s playback state. The React client estimates server time from Socket.IO samples and corrects its local audio position using versioned playback updates.",
+        "The team built listening rooms with server-managed playback state, shared queues, and real-time chat and reactions.",
       architecture: {
-        entry: "React player",
+        entry: "React application",
         service: "Express + Socket.IO",
-        stores: ["MongoDB catalogue", "Cloudinary media"],
+        stores: ["MongoDB catalogue", "Cloudinary audio"],
       },
       schema: [
-        "Tracks store catalogue metadata and a media reference.",
-        "Rooms store settings and membership data alongside versioned playback and queue state.",
+        "MongoDB stores track metadata and references to audio stored in Cloudinary.",
+        "Room settings, shared queues, and playback state are persisted in MongoDB.",
       ],
       api: [
-        "GET /api/v1/tracks — read the searchable music catalogue.",
-        "GET /api/v1/rooms/:code — retrieve the room’s authoritative snapshot.",
-        "Socket.IO playback:command and playback:state — submit role-gated controls and broadcast the resulting state.",
+        "REST endpoints support room management, music catalogue access, and audio streaming.",
+        "Socket.IO events carry playback and queue updates as well as messages and reactions.",
       ],
       apiImplemented: true,
       choices:
-        "Socket.IO supports ongoing event delivery to a room. MongoDB stores catalogue records, and Cloudinary handles media storage.",
+        "React and Vite provide the application shell. Express handles HTTP requests, Socket.IO handles real-time events, MongoDB stores records, and Cloudinary stores audio.",
       challenges:
-        "Late joins, reconnects, and variable latency require a clear way to reconcile local playback with the room state.",
+        "Variable network latency can move local playback away from the room timeline. The team uses clock offset estimates and client-side drift correction.",
       tradeoffs:
-        "Keeping room state in one service simplifies coordination. Running multiple instances requires a shared state and event-delivery strategy.",
+        "Streaming audio through Express lets the server check access and handle byte-range requests. It also puts the server in the audio delivery path.",
       security:
-        "The server gates playback controls by room role and issues expiring audio stream tickets. Media management credentials stay in the backend environment.",
+        "JWT supports authenticated sessions. Room roles control playback actions, and short-lived tickets authorize audio streaming.",
       scaling:
-        "Use room-scoped fan-out and consider a shared Socket.IO adapter when moving beyond one process.",
-      contributions:
-        "I documented the project’s end-to-end QA results in the public repository (commit 6505e9c). The listening room, synchronization, catalogue, and cloud media storage describe the team’s implementation.",
+        "Live connections and playback timers run inside the server process. A multi-instance design would need to coordinate room events and timers across processes.",
+      contributions: [
+        "Music catalogue and audio playback integration.",
+        "Cloudinary-based audio storage integration.",
+        "React application shell and user experience.",
+        "Music metadata and backend API integration.",
+      ],
       implemented: [
-        "Authenticated catalogue and room roles.",
-        "Server-authoritative playback, client clock estimation, and drift correction.",
-        "Versioned room snapshots and a shared queue.",
+        "Listening rooms with synchronized audio and shared music queues.",
+        "Participant chat and live reactions.",
+        "Searchable music catalogue and Cloudinary-backed audio streaming.",
       ],
-      limitations: [
-        "Cross-network drift benchmarks and production concurrency measurements are awaiting confirmation.",
-      ],
-      next: [
-        "Measure playback drift across network conditions.",
-        "Test late joins and reconnection with multiple clients.",
-      ],
+      limitations: [],
+      next: [],
     },
   },
   {
@@ -256,59 +257,6 @@ export const projects: Project[] = [
       next: [
         "Test duplicate aliases and expiration boundaries.",
         "Define rate limits and abuse reporting before wider use.",
-      ],
-    },
-  },
-  {
-    slug: "salon-booking-platform",
-    name: "Salon Booking Platform",
-    category: "Full stack development",
-    summary:
-      "An appointment platform in development, with an emphasis on booking rules, authorization, and validated API inputs.",
-    stack: ["Node.js", "Express.js", "PostgreSQL", "Prisma", "JWT", "Zod"],
-    highlights: [
-      "Appointment management",
-      "Authorization design",
-      "Input validation",
-    ],
-    status: "In development",
-    artwork: "salon",
-    about: {
-      problem:
-        "Customers need appointment availability, while salon staff need protections against overlapping bookings and unauthorized changes.",
-      solution:
-        "Design a relational appointment workflow with role-aware access and request validation at the API boundary.",
-      architecture: {
-        entry: "Booking client",
-        service: "Express + Zod",
-        stores: ["Prisma + PostgreSQL"],
-      },
-      schema: [
-        "Customer, Staff, and Service can be referenced by appointments.",
-        "Appointments can store start and end timestamps and a booking state.",
-      ],
-      api: [
-        "Read availability for a service or member of staff.",
-        "Create or cancel an appointment with authentication and ownership checks.",
-      ],
-      choices:
-        "PostgreSQL models relationships and consistency rules. Prisma handles data access, while Zod defines input contracts and JWT supports identity checks.",
-      challenges:
-        "Availability can change between lookup and confirmation. The booking write needs a database-backed overlap check.",
-      tradeoffs:
-        "Fixed slots simplify collision checks. Variable-length appointments represent more services and require interval validation.",
-      security:
-        "Validate tokens, enforce permissions on the server, and check ownership on appointment reads and mutations.",
-      scaling:
-        "Limit availability queries by staff and time range, then index based on observed access patterns.",
-      contributions:
-        "Project in development. The case study records design goals and a proposed API and schema.",
-      limitations: [
-        "Implementation milestones and deployment details are awaiting confirmation.",
-      ],
-      next: [
-        "Define the scheduling invariant and authorization matrix.",
-        "Test duplicate and overlapping appointment requests.",
       ],
     },
   },

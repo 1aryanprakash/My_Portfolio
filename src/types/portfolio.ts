@@ -8,7 +8,8 @@ export type Project = {
   stack: string[];
   highlights: string[];
   status: string;
-  artwork: "audio" | "booking" | "freight" | "links" | "salon";
+  role?: string;
+  artwork: "audio" | "booking" | "freight" | "links";
   cover?: Asset;
   screenshots?: Asset[];
   repository?: string;
@@ -25,7 +26,7 @@ export type Project = {
     tradeoffs: string;
     security: string;
     scaling: string;
-    contributions: string;
+    contributions: string | string[];
     implemented?: string[];
     limitations: string[];
     next: string[];

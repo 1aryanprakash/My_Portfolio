@@ -1,6 +1,6 @@
 # Aryan Prakash · Software Engineering Portfolio
 
-A recruiter-facing portfolio with five engineering case studies, a professional overview, internship and education history, technical skills, a DSA dashboard, GitHub activity, achievements, and contact links.
+A recruiter-facing portfolio with four engineering case studies, a professional overview, internship and education history, technical skills, a DSA dashboard, GitHub activity, achievements, and contact links.
 
 The site uses the Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, shadcn-style button primitives, Lucide, React Icons, Zod, and locally bundled Geist fonts. ESLint and Prettier handle code quality and formatting.
 
@@ -84,14 +84,14 @@ See the [Vercel Next.js deployment documentation](https://vercel.com/docs/framew
 
 ## Image artwork
 
-The covers for SyncBeat and Event Booking System are optimized WebP illustrations made with the built-in image generation tool. The URL Shortener image is a screenshot of its public homepage.
+The covers for PulseSync and Event Booking System are optimized WebP illustrations made with the built-in image generation tool. The URL Shortener image is a screenshot of its public homepage.
 
-- `public/images/projects/syncbeat-artwork.webp`. The prompt requested a premium editorial thumbnail for a real-time music synchronization engineering case study, in 3:2 landscape on aubergine-black. A sculptural translucent lilac vinyl disc hovers above an oblique dark surface, with concentric wave rings that suggest synchronized rooms. The direction called for macro product photography, subtle film grain, crisp rim lighting, lavender highlights, and a clean image free of people, text, interfaces, and watermarks.
+- `public/images/projects/pulsesync-artwork.webp`. The prompt requested a premium editorial thumbnail for a real-time music synchronization engineering case study, in 3:2 landscape on aubergine-black. A sculptural translucent lilac vinyl disc hovers above an oblique dark surface, with concentric wave rings that suggest synchronized rooms. The direction called for macro product photography, subtle film grain, crisp rim lighting, lavender highlights, and a clean image free of people, text, interfaces, and watermarks.
 - `public/images/projects/event-booking-artwork.webp`. The prompt requested a premium editorial thumbnail for an event booking engineering case study, in 3:2 landscape. Two emerald, frosted-glass tickets lean against each other over a forest-green backdrop. The direction called for etched grid detail, restrained studio lighting, and a clean image free of people, text, interfaces, devices, and watermarks.
 
 ## Verification
 
-The production build renders five static case studies and streams the home page’s GitHub section. Chrome checks covered six widths from 320px to 1920px, the keyboard-operated mobile menu, dark and light themes, section navigation, all case-study links, the 404 route, missing personal assets, and the SEO endpoints. Axe reported zero violations on the home page in both themes and on the mobile Event Booking System case study.
+The production build renders four static case studies and streams the home page’s GitHub section. Chrome checks covered six widths from 320px to 1920px, the keyboard-operated mobile menu, dark and light themes, section navigation, all case-study links, the 404 route, missing personal assets, and the SEO endpoints. Axe reported zero violations on the home page in both themes and on the mobile Event Booking System case study.
 
 Local Lighthouse runs against the production home page reported **100** for Performance, Accessibility, Best Practices, and SEO in both mobile and desktop presets. Largest Contentful Paint was 1.1 s on mobile and 0.3 s on desktop. Both runs reported a Cumulative Layout Shift of 0.
 

@@ -25,6 +25,7 @@ export function Projects() {
                 </div>
                 <h3>{project.name}</h3>
                 <p>{project.summary}</p>
+                {project.role && <p>{project.role}</p>}
                 {project.stack.length > 0 && (
                   <ul className="chips" aria-label="Technologies">
                     {project.stack.map((item) => (

@@ -59,6 +59,16 @@ const user = encodeURIComponent(profile.githubUsername);
 const token = process.env.GITHUB_TOKEN?.trim();
 const refreshSeconds = 3600;
 const cooldowns = new Map<"rest" | "graphql", number>();
+const removedProjectNames = new Set([
+  "syncbeat",
+  "salonbooking",
+  "salonbookingplatform",
+]);
+
+function isPortfolioRepository(fullName: string) {
+  const name = fullName.slice(fullName.lastIndexOf("/") + 1);
+  return !removedProjectNames.has(name.toLowerCase().replace(/[-_]/g, ""));
+}
 
 function retryDelay(response: Response) {
   const now = Date.now();
@@ -184,10 +194,16 @@ export async function getGitHub() {
   return {
     count: "data" in account ? account.data.public_repos : undefined,
     repos:
-      "data" in repos ? repos.data.filter((repo) => !repo.private) : undefined,
+      "data" in repos
+        ? repos.data.filter(
+            (repo) => !repo.private && isPortfolioRepository(repo.full_name),
+          )
+        : undefined,
     events:
       "data" in events
-        ? events.data.filter((event) => event.public)
+        ? events.data.filter(
+            (event) => event.public && isPortfolioRepository(event.repo.name),
+          )
         : undefined,
     calendar:
       collection?.restrictedContributionsCount === 0

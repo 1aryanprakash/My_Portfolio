@@ -16,8 +16,4 @@ export const achievements: Achievement[] = [
   },
   { name: "Build4Bharat Hackathon", description: "Hackathon at UPES Dehradun" },
   { name: "GoDaddy Hackathon", description: "Shortlisted for the final round" },
-  {
-    name: "Infinity Champion Program 2.0",
-    description: "Program participation",
-  },
 ];

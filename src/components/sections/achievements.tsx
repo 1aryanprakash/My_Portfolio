@@ -30,7 +30,7 @@ export function Achievements() {
                     src={image.src}
                     alt={image.alt}
                     fill
-                    sizes="(max-width: 380px) 85vw, (max-width: 1000px) 42vw, 260px"
+                    sizes="(max-width: 620px) 90vw, (max-width: 1264px) 32vw, 395px"
                   />
                 </div>
               )}
