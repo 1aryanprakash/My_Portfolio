@@ -676,8 +676,16 @@ main[id] {
   margin-top: auto;
   align-items: center;
 }
-.project-links .social-link {
-  margin-left: auto;
+.project-links .project-action {
+  transition:
+    background-color 200ms,
+    border-color 200ms,
+    transform 200ms;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-action:hover {
+    transform: translateY(-2px);
+  }
 }
 
 .about-layout {

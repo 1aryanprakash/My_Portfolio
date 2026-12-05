@@ -17,7 +17,10 @@ export function ProjectLinks({
           href={project.demo}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-link"
+          className={buttonVariants({
+            size: "small",
+            className: "project-action",
+          })}
         >
           Live Demo <ArrowUpRight size={15} aria-hidden="true" />
         </a>
@@ -27,12 +30,14 @@ export function ProjectLinks({
           href={project.repository}
           target="_blank"
           rel="noopener noreferrer"
-          className={detail ? buttonVariants() : "social-link"}
-          aria-label={`${project.name} GitHub repository`}
-          title={`${project.name} GitHub repository`}
+          className={buttonVariants({
+            size: "small",
+            className: "project-action",
+          })}
         >
           <FaGithub aria-hidden="true" />
-          {detail && "GitHub Repository"}
+          {detail ? "GitHub Repository" : "GitHub"}
+          <span className="sr-only"> for {project.name}</span>
         </a>
       )}
     </>

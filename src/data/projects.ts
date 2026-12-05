@@ -26,6 +26,7 @@ export const projects: Project[] = [
     role: "Full Stack Developer — Music Library, Audio Streaming, and Application Shell",
     artwork: "audio",
     repository: "https://github.com/IndSumit07/BTech_ICP_IA_06",
+    demo: "https://pulse-sync-mu.vercel.app/",
     cover: {
       src: "/images/projects/pulsesync-artwork.webp",
       alt: "Illustration of a lavender vinyl disc with concentric sound waves",
@@ -79,12 +80,21 @@ export const projects: Project[] = [
     name: "Event Booking System",
     category: "Backend engineering",
     summary:
-      "A PostgreSQL booking model for events, reservations, capacity, and payment records.",
-    stack: ["Node.js", "Express.js", "PostgreSQL", "Prisma ORM"],
+      "A backend design for event registration and ticket reservations, with a PostgreSQL schema that models users, events, capacity, price snapshots, and payments.",
+    stack: [
+      "JavaScript",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "Prisma ORM",
+      "REST API design",
+      "Git",
+      "GitHub",
+    ],
     highlights: [
-      "Relational data modeling",
-      "Event capacity modeling",
-      "Booking transactions design",
+      "User, event, booking, and payment relationships",
+      "Unique emails and one payment record per booking",
+      "Decimal ticket prices and reservation expiry fields",
     ],
     status: "Schema implemented",
     artwork: "booking",
@@ -127,12 +137,12 @@ export const projects: Project[] = [
       contributions:
         "The public repository documents the relational schema and dependency setup. The workflow and API sections describe proposed engineering work.",
       implemented: [
-        "Prisma configuration for PostgreSQL.",
-        "User, Event, Booking, and Payment models with foreign keys and uniqueness constraints where declared.",
-        "Capacity, price, status, and expiry fields.",
+        "Prisma schema and PostgreSQL datasource configuration, with Express declared as a backend dependency.",
+        "User and Event one-to-many relationships with Booking, and an optional one-to-one Booking–Payment relationship.",
+        "UUID keys, unique email and payment booking identifiers, decimal pricing, and timezone-aware booking expiry.",
       ],
       limitations: [
-        "The public source currently contains schema and package setup. Routes, capacity enforcement, and transaction logic are pending.",
+        "The public repository contains the schema and package setup. The proposed REST routes, database migrations, request validation, and transactional overbooking prevention remain unimplemented in that source.",
       ],
       next: [
         "Add reservation and expiration workflows with transactional capacity updates.",
