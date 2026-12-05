@@ -44,7 +44,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: bootTheme }} />
       </head>
       <body>
-        <div id="top" />
+        <div id="top" tabIndex={-1} />
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>

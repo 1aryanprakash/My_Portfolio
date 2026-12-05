@@ -10,7 +10,6 @@ export function Projects() {
   return (
     <section id="projects" className="shell section projects" tabIndex={-1}>
       <SectionHeading
-        label="Selected work"
         title="Featured Projects"
         description="Full-stack applications, backend systems, and the engineering decisions behind them."
       />
@@ -44,9 +43,9 @@ export function Projects() {
                   <Link
                     className="text-link"
                     href={`/projects/${project.slug}`}
-                    aria-label={`View ${project.name} Case Study`}
                   >
                     View Case Study{" "}
+                    <span className="sr-only">for {project.name}</span>
                     <ArrowUpRight size={16} aria-hidden="true" />
                   </Link>
                   <ProjectLinks project={project} />

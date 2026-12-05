@@ -22,6 +22,7 @@ export const projects: Project[] = [
     ],
     status: "Team project",
     artwork: "audio",
+    repository: "https://github.com/1aryanprakash/SyncBeat",
     cover: {
       src: "/images/projects/syncbeat-artwork.webp",
       alt: "Illustration of a lavender vinyl disc with concentric sound waves",
@@ -30,21 +31,22 @@ export const projects: Project[] = [
       problem:
         "Independent music players can drift apart when users join a listening session late or experience different network delays.",
       solution:
-        "The team project brings listeners into a shared room and combines real-time playback events with a music catalogue and cloud-hosted media.",
+        "The server owns the room’s playback state. The React client estimates server time from Socket.IO samples and corrects its local audio position using versioned playback updates.",
       architecture: {
         entry: "React player",
         service: "Express + Socket.IO",
         stores: ["MongoDB catalogue", "Cloudinary media"],
       },
       schema: [
-        "Tracks with catalogue metadata and a media reference.",
-        "A room can reference a current track and its shared playback state.",
+        "Tracks store catalogue metadata and a media reference.",
+        "Rooms store settings and membership data alongside versioned playback and queue state.",
       ],
       api: [
-        "Catalogue reads over HTTP.",
-        "Room-scoped playback updates over Socket.IO.",
-        "A current-state response can initialize a newly joined client.",
+        "GET /api/v1/tracks — read the searchable music catalogue.",
+        "GET /api/v1/rooms/:code — retrieve the room’s authoritative snapshot.",
+        "Socket.IO playback:command and playback:state — submit role-gated controls and broadcast the resulting state.",
       ],
+      apiImplemented: true,
       choices:
         "Socket.IO supports ongoing event delivery to a room. MongoDB stores catalogue records, and Cloudinary handles media storage.",
       challenges:
@@ -52,14 +54,18 @@ export const projects: Project[] = [
       tradeoffs:
         "Keeping room state in one service simplifies coordination. Running multiple instances requires a shared state and event-delivery strategy.",
       security:
-        "Authorize room controls, validate playback messages, and keep media management credentials on the server.",
+        "The server gates playback controls by room role and issues expiring audio stream tickets. Media management credentials stay in the backend environment.",
       scaling:
         "Use room-scoped fan-out and consider a shared Socket.IO adapter when moving beyond one process.",
       contributions:
-        "The listening room, playback synchronization, catalogue, and media storage describe the team’s scope. Individual ownership is awaiting confirmation.",
+        "I documented the project’s end-to-end QA results in the public repository (commit 6505e9c). The listening room, synchronization, catalogue, and cloud media storage describe the team’s implementation.",
+      implemented: [
+        "Authenticated catalogue and room roles.",
+        "Server-authoritative playback, client clock estimation, and drift correction.",
+        "Versioned room snapshots and a shared queue.",
+      ],
       limitations: [
-        "Synchronization accuracy and reconnect behavior are unmeasured.",
-        "The case study describes design considerations for room state, API behavior, and deployment.",
+        "Cross-network drift benchmarks and production concurrency measurements are awaiting confirmation.",
       ],
       next: [
         "Measure playback drift across network conditions.",
@@ -198,8 +204,16 @@ export const projects: Project[] = [
       "Expiration-aware redirects",
       "URL validation",
     ],
-    status: "Project",
+    status: "Live demo",
     artwork: "links",
+    repository: "https://github.com/1aryanprakash/URL-Shortener-from-scratch",
+    demo: "https://frontend-black-gamma-35.vercel.app/",
+    screenshots: [
+      {
+        src: "/images/projects/url-shortener-home.webp",
+        alt: "URL Shortener homepage with its destination input and Shorten URL button",
+      },
+    ],
     about: {
       problem:
         "Sharing long URLs is unwieldy. Named short links help with distribution, and expiry limits the intended lifetime of a link.",
@@ -211,12 +225,14 @@ export const projects: Project[] = [
         stores: ["MongoDB links"],
       },
       schema: [
-        "A link can store its alias, destination URL, and optional expiration timestamp.",
+        "Link records store their short ID, original URL, expiry, clicks, and creation metadata.",
       ],
       api: [
-        "Create a link from a validated destination and optional custom alias.",
-        "Resolve an alias or return a missing or expired response.",
+        "POST /shorten — create a link from a validated URL and optional custom alias.",
+        "GET /:shortId — redirect an active short link.",
+        "GET /stats/:shortId — retrieve statistics for a short link.",
       ],
+      apiImplemented: true,
       choices:
         "React supports link creation and copy-to-clipboard. Express handles creation and redirects, with MongoDB holding the link mapping.",
       challenges:
@@ -228,9 +244,14 @@ export const projects: Project[] = [
       scaling:
         "Index alias lookups and define how cached redirect responses interact with link expiry.",
       contributions:
-        "The supplied project scope includes alias handling, validation, redirects, expiration, REST endpoints, and clipboard copying. A contribution breakdown is awaiting confirmation.",
+        "The public repository under my GitHub account contains the React interface and Express service for link creation, redirects, and statistics.",
+      implemented: [
+        "Custom aliases, duplicate handling, and HTTP(S) URL validation.",
+        "Expiration-aware redirects and click counts.",
+        "Frontend link creation and clipboard copying.",
+      ],
       limitations: [
-        "The public source, live deployment, and production traffic characteristics are awaiting confirmation.",
+        "Production traffic and rate-limit behavior have not been measured for this case study.",
       ],
       next: [
         "Test duplicate aliases and expiration boundaries.",

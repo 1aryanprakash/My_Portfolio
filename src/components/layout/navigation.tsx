@@ -51,16 +51,12 @@ export function Navigation() {
   return (
     <header className="site-header">
       <div className="shell nav-inner">
-        <Link
-          href="/#home"
-          className="brand"
-          aria-label={`${profile.name}, home`}
-          onClick={() => setOpen(false)}
-        >
+        <Link href="/#home" className="brand" onClick={() => setOpen(false)}>
           <span className="brand-mark" aria-hidden="true">
             {profile.monogram}
           </span>
           <span className="brand-name">{profile.name}</span>
+          <span className="sr-only"> home</span>
         </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
           {renderLinks()}
@@ -86,7 +82,7 @@ export function Navigation() {
             size="icon"
             aria-label={open ? "Close navigation" : "Open navigation"}
             aria-expanded={open}
-            aria-controls="mobile-navigation"
+            aria-controls={open ? "mobile-navigation" : undefined}
             onClick={() => setOpen(!open)}
           >
             {open ? <X size={20} /> : <Menu size={20} />}

@@ -36,6 +36,9 @@ export function ProjectCover({
           src={asset.src}
           alt={asset.alt}
           fill
+          className={
+            project.screenshots?.length ? "project-screenshot" : undefined
+          }
           sizes={
             detail
               ? "(max-width: 1050px) 90vw, 1000px"

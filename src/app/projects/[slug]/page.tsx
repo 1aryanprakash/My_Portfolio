@@ -108,7 +108,7 @@ export default async function ProjectPage({ params }: Props) {
           <DetailList items={about.schema} />
         </section>
         <section className="panel panel-pad">
-          <h2>API design considerations</h2>
+          <h2>{about.apiImplemented ? "API design" : "Proposed API design"}</h2>
           <DetailList items={about.api} />
         </section>
         {[

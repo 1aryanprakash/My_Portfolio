@@ -19,6 +19,7 @@ export type Project = {
     architecture: Architecture;
     schema: string[];
     api: string[];
+    apiImplemented?: boolean;
     choices: string;
     challenges: string;
     tradeoffs: string;

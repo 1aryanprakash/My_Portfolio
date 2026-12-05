@@ -231,7 +231,7 @@ main[id] {
   grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(30px, 6vw, 96px);
-  padding-block: 74px 78px;
+  padding-block: 61px 58px;
 }
 .hero-copy {
   min-width: 0;
@@ -263,7 +263,7 @@ main[id] {
   font-size: clamp(3.1rem, 6.45vw, 6rem);
   max-width: 760px;
   font-weight: 680;
-  letter-spacing: -0.082em;
+  letter-spacing: -0.074em;
   line-height: 0.99;
 }
 .hero h1 span {
@@ -438,7 +438,7 @@ main[id] {
 .contact h2 {
   font-size: clamp(2.1rem, 4.3vw, 3.5rem);
   line-height: 1.06;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.058em;
   font-weight: 660;
   overflow-wrap: break-word;
 }
@@ -513,7 +513,7 @@ main[id] {
 }
 
 .projects {
-  padding-top: 52px;
+  padding-top: 44px;
 }
 .project-grid {
   display: grid;
@@ -553,6 +553,9 @@ main[id] {
 }
 .project-cover img {
   object-fit: cover;
+}
+.project-cover .project-screenshot {
+  object-fit: contain;
 }
 .project-cover::before {
   content: "";
@@ -1098,35 +1101,25 @@ main[id] {
   grid-column: 1 / -1;
 }
 .diagram {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 10px;
-  color: var(--accent-text);
-  margin: 17px 0 10px;
+  width: 100%;
+  margin: 12px auto 8px;
 }
-.diagram-node {
-  display: grid;
-  place-items: center;
-  gap: 5px;
-  min-height: 70px;
-  padding: 8px;
-  border: 1px solid var(--accent-line);
-  border-radius: 9px;
-  background: var(--accent-wash);
-  color: var(--text);
-  font-size: 0.86rem;
-  text-align: center;
+.diagram-narrow {
+  display: none;
+  max-width: 340px;
 }
-.diagram-node svg {
-  color: var(--accent-text);
+.diagram-box {
+  fill: var(--accent-wash);
+  stroke: var(--accent-line);
 }
-.diagram-stores {
-  display: grid;
-  gap: 8px;
+.diagram-label {
+  fill: var(--text);
+  font-size: 16px;
 }
-.diagram-stores .diagram-node {
-  min-height: 58px;
+.diagram-line {
+  fill: none;
+  stroke: var(--accent-text);
+  stroke-width: 1.3;
 }
 .case-gallery {
   display: grid;
@@ -1199,6 +1192,12 @@ main[id] {
   .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .diagram-wide {
+    display: none;
+  }
+  .diagram-narrow {
+    display: block;
+  }
 }
 
 @media (max-width: 620px) {
@@ -1221,11 +1220,16 @@ main[id] {
     padding-block: 42px 39px;
   }
   .hero h1 {
-    font-size: clamp(2.9rem, 11vw, 4.4rem);
+    font-size: clamp(2.5rem, 11.5vw, 4.4rem);
   }
   .identity {
     aspect-ratio: 1.8;
     max-width: none;
+  }
+  .identity:has(.portrait) {
+    aspect-ratio: 4 / 3;
+    max-width: 390px;
+    margin-inline: auto;
   }
   .identity-ring {
     width: auto;
@@ -1279,14 +1283,6 @@ main[id] {
   }
   .case-page {
     padding-block: 24px 58px;
-  }
-  .diagram {
-    grid-template-columns: 1fr;
-    justify-items: stretch;
-  }
-  .diagram > svg {
-    justify-self: center;
-    rotate: 90deg;
   }
 }
 
