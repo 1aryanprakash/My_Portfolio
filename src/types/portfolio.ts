@@ -1,0 +1,32 @@
+export type Asset = { src: string; alt: string };
+export type Architecture = { entry: string; service: string; stores: string[] };
+export type Project = {
+  slug: string;
+  name: string;
+  category: string;
+  summary: string;
+  stack: string[];
+  highlights: string[];
+  status: string;
+  artwork: "audio" | "booking" | "freight" | "links" | "salon";
+  cover?: Asset;
+  screenshots?: Asset[];
+  repository?: string;
+  demo?: string;
+  about: {
+    problem: string;
+    solution: string;
+    architecture: Architecture;
+    schema: string[];
+    api: string[];
+    choices: string;
+    challenges: string;
+    tradeoffs: string;
+    security: string;
+    scaling: string;
+    contributions: string;
+    implemented?: string[];
+    limitations: string[];
+    next: string[];
+  };
+};
