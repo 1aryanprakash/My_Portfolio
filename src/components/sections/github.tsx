@@ -3,6 +3,10 @@ import { connection } from "next/server";
 import { ArrowUpRight, Star } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import { getGitHub } from "@/lib/github";
+import {
+  activityStatistics,
+  buildActivityCalendar,
+} from "@/lib/activity-calendar";
 import { SectionHeading } from "./section-heading";
 
 const activityLabels: Record<string, string> = {
@@ -33,7 +37,16 @@ function Loading() {
 
 async function Activity() {
   await connection();
-  const { count, repos, events, calendar, limited } = await getGitHub();
+  const {
+    count,
+    repos,
+    events,
+    activity: contributions,
+    limited,
+  } = await getGitHub();
+  const calendar =
+    contributions && buildActivityCalendar(contributions.data.days, new Date());
+  const totals = calendar && activityStatistics(calendar.days);
   const featured =
     repos
       ?.filter((repo) => !repo.fork)
@@ -70,30 +83,39 @@ async function Activity() {
           )}
         </div>
       )}
-      {calendar && calendar.weeks.length > 0 && (
+      {calendar && (
         <div className="panel panel-pad mt-4">
           <h3>Contribution calendar</h3>
           <div
             className="heatmap"
             aria-hidden="true"
             style={{
-              gridTemplateColumns: `repeat(${calendar.weeks.length}, minmax(0, 1fr))`,
+              gridTemplateColumns: `repeat(${calendar.columns}, minmax(0, 1fr))`,
             }}
           >
-            {calendar.weeks.flatMap(({ contributionDays }, week) =>
-              contributionDays.map(({ contributionCount, date, weekday }) => (
+            {calendar.days.map(({ count, date, intensity }, index) => {
+              const slot = calendar.offset + index;
+              return (
                 <i
                   key={date}
-                  style={{ gridColumn: week + 1, gridRow: weekday + 1 }}
-                  data-level={Math.min(4, contributionCount)}
-                  title={`${date}: ${contributionCount}`}
+                  style={{
+                    gridColumn: Math.floor(slot / 7) + 1,
+                    gridRow: (slot % 7) + 1,
+                  }}
+                  data-level={intensity ?? undefined}
+                  title={
+                    count === null
+                      ? `${date}: Unavailable`
+                      : `${date}: ${count} contributions`
+                  }
                 />
-              )),
-            )}
+              );
+            })}
           </div>
           <p className="timestamp">
-            {calendar.totalContributions} contributions in the past year ·
-            lighter cells indicate more activity
+            {totals
+              ? `${totals.total} contributions in the past 365 days · ${totals.activeDays} active days · ${totals.currentStreak}-day current streak · ${totals.longestStreak}-day longest streak`
+              : "The calendar is incomplete."}
           </p>
         </div>
       )}
