@@ -386,112 +386,47 @@ main[id] {
   background: var(--accent-wash);
 }
 
-.identity {
-  position: relative;
-  aspect-ratio: 1.05;
-  max-width: 455px;
+.hero-portrait {
   width: 100%;
-  border: 1px solid var(--accent-line);
-  border-radius: 21px;
-  overflow: hidden;
-  background: #0d1815;
+  max-width: 455px;
+  justify-self: center;
 }
-.portrait {
-  object-fit: cover;
-  object-position: center 35%;
+.portrait-surface {
+  position: relative;
 }
-.identity-art,
-.identity-dots {
-  position: absolute;
-  inset: 0;
+.hero-portrait-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image:
+    linear-gradient(to right, transparent, black 10%, black 90%, transparent),
+    linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+  mask-composite: intersect;
 }
-.identity-art {
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(
-    ellipse at 49% 55%,
-    #183c30,
-    #10211b 46%,
-    #0c1512 78%
-  );
+[data-theme="light"] .hero-portrait-image {
+  mask-image: none;
+  clip-path: inset(10.6% 15.2% 10.7% round 5% / 4.5%);
 }
-.identity-dots {
-  background-image: radial-gradient(
-    circle at center,
-    #a2e7ca28 0.8px,
-    transparent 1.15px
-  );
-  background-size: var(--dot-matrix-spacing) var(--dot-matrix-spacing);
-  mask-image: radial-gradient(ellipse, #000 30%, transparent 82%);
-  z-index: -1;
-}
-.identity-ring {
-  position: absolute;
-  width: 74%;
-  aspect-ratio: 1;
-  border: 1px solid #53927873;
-  border-radius: 50%;
-}
-.identity-ring-inner {
-  width: 55%;
-  border-color: #73aa8e53;
-}
-.identity-axis {
-  position: absolute;
-  background: #83bba42b;
-}
-.identity-axis-x {
-  height: 1px;
-  width: 86%;
-}
-.identity-axis-y {
-  height: 86%;
-  width: 1px;
-}
-.identity-initials {
-  color: #a2e7ca;
-  font-size: clamp(5.5rem, 11.75vw, 10.5rem);
-  letter-spacing: -0.125em;
-  font-weight: 650;
-  line-height: 1;
-  margin-inline-end: 0.1em;
-  text-shadow: 0 8px 60px #0b4d3c;
-}
-.identity-point {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  border: 1px solid #b8f8df;
-  border-radius: 100%;
-  background: #6ee7b7;
-  box-shadow: 0 0 11px #6ee7b770;
-}
-.identity-point-first {
-  top: 22%;
-  left: 23%;
-}
-.identity-point-last {
-  bottom: 22%;
-  right: 23%;
-}
-.identity-corner {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border: 1px solid #7cb89f88;
-}
-.identity-corner-first {
-  top: 20px;
-  left: 20px;
-  border-right: 0;
-  border-bottom: 0;
-}
-.identity-corner-last {
-  bottom: 20px;
-  right: 20px;
-  border-top: 0;
-  border-left: 0;
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portrait-surface {
+    transform: perspective(900px) rotateX(var(--portrait-pitch, 0deg))
+      rotateY(var(--portrait-yaw, 0deg));
+    transition: transform 180ms ease-out;
+  }
+  .portrait-surface::after {
+    content: "";
+    position: absolute;
+    /* Align the glow with the portrait's original frame. */
+    inset: 10.7% 15.3% 10.8%;
+    border-radius: 5% / 4.5%;
+    box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 23%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease-out;
+  }
+  .portrait-tilt:hover .portrait-surface::after {
+    opacity: 1;
+  }
 }
 
 .section {
@@ -1632,30 +1567,8 @@ main[id] {
   .hero h1 {
     font-size: clamp(2.5rem, 11.5vw, 4.4rem);
   }
-  .identity {
-    aspect-ratio: 1.8;
-    max-width: none;
-  }
-  .identity:has(.portrait) {
-    aspect-ratio: 4 / 3;
+  .hero-portrait {
     max-width: 390px;
-    margin-inline: auto;
-  }
-  .identity-ring {
-    width: auto;
-    height: 90%;
-  }
-  .identity-ring-inner {
-    height: 68%;
-  }
-  .identity-initials {
-    font-size: clamp(4.5rem, 16vw, 7.2rem);
-  }
-  .identity-point-first {
-    left: 32%;
-  }
-  .identity-point-last {
-    right: 32%;
   }
   .section,
   .projects {

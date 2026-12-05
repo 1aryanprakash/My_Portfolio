@@ -32,7 +32,7 @@ App Router Server Components render portfolio content and case studies. Client C
 public/
   images/
     certificates/          Optional certificate scans
-    profile/               Optional portrait
+    profile-portrait.png   Hero portrait source
     projects/              Project artwork and application screenshots
   resume/                  Optional PDF
 src/
@@ -74,7 +74,7 @@ Create the token in GitHub under **Settings → Developer settings → Personal 
 | Change                                                                         | Location                                                                                                                                                                                                                     |
 | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Name, title, introduction, interests, GitHub, LinkedIn, and professional email | `src/data/portfolio.ts`                                                                                                                                                                                                      |
-| Portrait                                                                       | Place an optimized image in `public/images/profile/` and set `photo: { src: "/images/profile/portrait.webp", alt: "Aryan Prakash" }` in the profile.                                                                         |
+| Portrait                                                                       | Replace `public/images/profile-portrait.png` and update the intrinsic dimensions and alt text in `profile.photo`. Next.js serves responsive sizes from the original image.                                                   |
 | Resume                                                                         | Place the PDF in `public/resume/` and set `resume: "/resume/aryan-prakash.pdf"` in the profile. Resume links share this setting.                                                                                             |
 | Projects and links                                                             | Add an entry to `src/data/projects.ts` with a unique slug. Fill `repository` and `demo` only when the URLs are known. Each entry generates a home card, detail page, and sitemap entry.                                      |
 | Project screenshots                                                            | Put files in `public/images/projects/` and add `screenshots: [{ src: "/images/projects/example.webp", alt: "Describe the application view" }]`. The first screenshot replaces the artwork in the card and case study header. |
@@ -82,7 +82,7 @@ Create the token in GitHub under **Settings → Developer settings → Personal 
 | Coding profiles and practice topics                                            | Edit `src/data/coding.ts` for the LeetCode account, optional coding profile links, and practice topics. The GitHub account is in `src/data/portfolio.ts`. Both activity cards use live statistics.                           |
 | Education, experience, skills, and achievements                                | Edit the corresponding files in `src/data/`. Optional certificate artwork goes in `public/images/certificates/` with descriptive alternative text and a verification URL when available.                                     |
 
-Asset paths are relative to `public/`. Add the file before publishing the reference. The portfolio displays the AP monogram when the portrait is unset. Unset email, resume, live demos, certificate links, and coding metrics are omitted. Artwork files are clearly identified as illustrations in their alternative text.
+Asset paths are relative to `public/`. Add the file before publishing the reference. Unset email, resume, live demos, certificate links, and coding metrics are omitted. Artwork files are clearly identified as illustrations in their alternative text.
 
 ## Vercel deployment
 

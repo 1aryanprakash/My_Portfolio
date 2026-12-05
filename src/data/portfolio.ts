@@ -11,7 +11,7 @@ type Profile = {
   github: string;
   linkedin: string;
   email?: string;
-  photo?: Asset;
+  photo: Asset & { width: number; height: number };
   resume?: string;
   about: string[];
   interests: string[];
@@ -31,6 +31,12 @@ export const profile: Profile = {
   linkedin: "https://www.linkedin.com/in/aryan-prakash24/",
   email: "aryanprakashbnp@gmail.com",
   resume: "/resume/aryan-prakash.pdf",
+  photo: {
+    src: "/images/profile-portrait.png",
+    alt: "Portrait of Aryan Prakash",
+    width: 1254,
+    height: 1254,
+  },
   about: [
     "I'm a Computer Science undergraduate at GLA University with a strong interest in software engineering, backend development, and algorithmic problem-solving.",
     "I enjoy designing REST APIs and building full-stack applications with relational and NoSQL databases. My current focus is understanding data consistency, concurrency, and the trade-offs that come with scaling a system.",

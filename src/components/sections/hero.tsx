@@ -4,6 +4,7 @@ import { Reveal } from "@/components/animations/motion";
 import { Socials } from "@/components/layout/socials";
 import { buttonVariants } from "@/components/ui/button";
 import { profile } from "@/data/portfolio";
+import { PortraitTilt } from "./portrait-tilt";
 
 export function Hero() {
   return (
@@ -40,31 +41,19 @@ export function Hero() {
         </div>
         <Socials includeCoding />
       </Reveal>
-      <div className="identity">
-        {profile.photo ? (
+      <Reveal kind="hero" className="hero-portrait">
+        <PortraitTilt>
           <Image
             src={profile.photo.src}
             alt={profile.photo.alt}
-            fill
+            width={profile.photo.width}
+            height={profile.photo.height}
             preload
-            sizes="(max-width: 760px) 85vw, 420px"
-            className="portrait"
+            sizes="(max-width: 420px) calc(100vw - 36px), (max-width: 620px) 390px, (max-width: 1000px) 37vw, (max-width: 1264px) 36vw, 455px"
+            className="hero-portrait-image"
           />
-        ) : (
-          <div className="identity-art" aria-hidden="true">
-            <div className="identity-dots" />
-            <div className="identity-ring identity-ring-outer" />
-            <div className="identity-ring identity-ring-inner" />
-            <div className="identity-axis identity-axis-x" />
-            <div className="identity-axis identity-axis-y" />
-            <span className="identity-initials">{profile.monogram}</span>
-            <i className="identity-point identity-point-first" />
-            <i className="identity-point identity-point-last" />
-            <i className="identity-corner identity-corner-first" />
-            <i className="identity-corner identity-corner-last" />
-          </div>
-        )}
-      </div>
+        </PortraitTilt>
+      </Reveal>
     </section>
   );
 }
