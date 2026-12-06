@@ -30,7 +30,7 @@ export const profile: Profile = {
   github: "https://github.com/1aryanprakash",
   linkedin: "https://www.linkedin.com/in/aryan-prakash24/",
   email: "aryanprakashbnp@gmail.com",
-  resume: "/resume/aryan-prakash.pdf",
+  resume: "/resume/Aryan_Prakash_Resume.pdf",
   photo: {
     src: "/images/profile-portrait.png",
     alt: "Portrait of Aryan Prakash",

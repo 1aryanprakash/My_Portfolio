@@ -1185,11 +1185,17 @@ main[id] {
   height: 10px;
 }
 .activity-tooltip {
+  --activity-tooltip-width: min(224px, calc(100% - 16px));
   position: absolute;
+  left: clamp(
+    8px,
+    calc(var(--activity-tooltip-center) - var(--activity-tooltip-width) / 2),
+    calc(100% - var(--activity-tooltip-width) - 8px)
+  );
   z-index: 3;
   display: grid;
   gap: 4px;
-  width: min(224px, calc(100% - 16px));
+  width: var(--activity-tooltip-width);
   padding: 8px 10px;
   border: 1px solid var(--accent-line);
   border-radius: 8px;

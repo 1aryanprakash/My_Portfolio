@@ -15,7 +15,7 @@ import type {
 
 type Calendar = ReturnType<typeof buildActivityCalendar>;
 type Unit = "contribution" | "submission";
-type Tooltip = { index: number; left: number; top: number };
+type Tooltip = { index: number; center: number; top: number };
 
 const shortDate = new Intl.DateTimeFormat("en", {
   month: "short",
@@ -122,10 +122,7 @@ export function ContributionHeatmap({
     }
     setTooltip({
       index: Number(cell.dataset.index),
-      left: Math.max(
-        8,
-        Math.min(position.left - bounds.left - 100, bounds.width - 232),
-      ),
+      center: position.left + position.width / 2 - bounds.left,
       top: position.bottom - bounds.top + 8,
     });
   }
@@ -263,7 +260,12 @@ export function ContributionHeatmap({
           <div
             className="activity-tooltip"
             role="tooltip"
-            style={{ left: tooltip.left, top: tooltip.top }}
+            style={
+              {
+                "--activity-tooltip-center": `${tooltip.center}px`,
+                top: tooltip.top,
+              } as CSSProperties
+            }
           >
             <strong>
               {platform} · {exactDate.format(new Date(selected.date))}
