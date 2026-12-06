@@ -1,16 +1,22 @@
 import "server-only";
 import { z } from "zod";
 
+export type ActivityFailure =
+  | "missing-token"
+  | "authentication"
+  | "rate-limited"
+  | "network"
+  | "timeout"
+  | "invalid-response"
+  | "unavailable";
+
 export class ActivityFetchError extends Error {
   constructor(
-    public readonly status: "unavailable" | "rate-limited",
+    public readonly reason: ActivityFailure,
     public readonly retryAt?: number,
+    public readonly httpStatus?: number,
   ) {
-    super(
-      status === "rate-limited"
-        ? "Activity provider rate limited"
-        : "Activity provider unavailable",
-    );
+    super(httpStatus ? `${reason} (HTTP ${httpStatus})` : reason);
   }
 }
 
@@ -51,6 +57,7 @@ export async function fetchActivityGraphQL(
   variables: Record<string, string | number | boolean>,
   headers: Record<string, string>,
 ): Promise<unknown> {
+  const signal = AbortSignal.timeout(5000);
   try {
     const response = await fetch(endpoint, {
       method: "POST",
@@ -62,7 +69,7 @@ export async function fetchActivityGraphQL(
       body: JSON.stringify({ query, variables }),
       cache: "no-store",
       redirect: "error",
-      signal: AbortSignal.timeout(3500),
+      signal,
     });
 
     if (
@@ -72,11 +79,27 @@ export async function fetchActivityGraphQL(
           response.headers.get("x-ratelimit-remaining") === "0" ||
           /rate limit/i.test(await response.text())))
     ) {
-      throw new ActivityFetchError("rate-limited", retryAt(response));
+      throw new ActivityFetchError(
+        "rate-limited",
+        retryAt(response),
+        response.status,
+      );
     }
-    if (!response.ok) throw new ActivityFetchError("unavailable");
+    if (!response.ok) {
+      const reason = response.status === 401 ? "authentication" : "unavailable";
+      throw new ActivityFetchError(reason, undefined, response.status);
+    }
 
-    const payload: unknown = await response.json();
+    const payload: unknown = await response.json().catch((error) => {
+      if (error instanceof SyntaxError) {
+        throw new ActivityFetchError(
+          "invalid-response",
+          undefined,
+          response.status,
+        );
+      }
+      throw error;
+    });
     const errors = graphErrors.safeParse(payload);
     if (errors.success) {
       const rateLimited = errors.data.errors.some(
@@ -84,13 +107,21 @@ export async function fetchActivityGraphQL(
           type === "RATE_LIMITED" || extensions?.code === "RATE_LIMITED",
       );
       throw rateLimited
-        ? new ActivityFetchError("rate-limited", retryAt(response))
-        : new ActivityFetchError("unavailable");
+        ? new ActivityFetchError(
+            "rate-limited",
+            retryAt(response),
+            response.status,
+          )
+        : new ActivityFetchError(
+            "invalid-response",
+            undefined,
+            response.status,
+          );
     }
 
     return payload;
   } catch (error) {
     if (error instanceof ActivityFetchError) throw error;
-    throw new ActivityFetchError("unavailable");
+    throw new ActivityFetchError(signal.aborted ? "timeout" : "network");
   }
 }

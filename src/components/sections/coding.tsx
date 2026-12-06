@@ -5,6 +5,7 @@ import {
   ActivityCard,
   ActivityLoading,
   ActivityMetrics,
+  ActivityUnavailable,
   calendarMetrics,
 } from "@/components/activity/activity-card";
 import { ContributionHeatmap } from "@/components/activity/contribution-heatmap";
@@ -24,13 +25,11 @@ const leetCodeCard = {
 
 async function LeetCode() {
   await connection();
-  const snapshot = await getLeetCodeActivity();
-  if (!snapshot) {
+  const { snapshot, error } = await getLeetCodeActivity();
+  if (error) {
     return (
       <ActivityCard {...leetCodeCard}>
-        <p className="activity-note">
-          Live LeetCode statistics and submission history are unavailable.
-        </p>
+        <ActivityUnavailable platform="LeetCode" reason={error} />
       </ActivityCard>
     );
   }

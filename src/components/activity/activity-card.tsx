@@ -4,6 +4,7 @@ import { SiLeetcode } from "react-icons/si";
 import { buttonVariants } from "@/components/ui/button";
 import { isActivityStale } from "@/lib/activity-cache";
 import { activityStatistics, type ActivityDay } from "@/lib/activity-calendar";
+import type { ActivityFailure } from "@/lib/activity-http";
 
 type Platform = "GitHub" | "LeetCode";
 type Metric = { label: string; value: number; suffix?: string };
@@ -89,6 +90,26 @@ export function ActivityLoading(
       </div>
     </ActivityCard>
   );
+}
+
+export function ActivityUnavailable({
+  platform,
+  reason,
+}: {
+  platform: Platform;
+  reason: ActivityFailure;
+}) {
+  const messages: Record<ActivityFailure, string> = {
+    "missing-token":
+      "The GitHub contribution calendar is awaiting server configuration.",
+    authentication: `${platform} rejected the server credentials.`,
+    "rate-limited": `${platform} has temporarily limited activity requests.`,
+    network: `The server could not reach ${platform}. View the public profile for activity.`,
+    timeout: `${platform} took too long to respond. View the public profile for activity.`,
+    "invalid-response": `${platform} returned activity data the portfolio could not verify.`,
+    unavailable: `Live ${platform} activity is temporarily unavailable.`,
+  };
+  return <p className="activity-note">{messages[reason]}</p>;
 }
 
 export function ActivityMetrics({ values }: { values: Metric[] }) {

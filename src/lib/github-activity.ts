@@ -58,7 +58,7 @@ const query = `query PortfolioContributions($login: String!, $from: DateTime!, $
 
 async function fetchGitHubActivity() {
   const token = process.env.GITHUB_TOKEN?.trim();
-  if (!token) throw new ActivityFetchError("unavailable");
+  if (!token) throw new ActivityFetchError("missing-token");
   const now = new Date();
   const { start, end } = activityPeriod(now);
   const payload = await fetchActivityGraphQL(
@@ -80,7 +80,7 @@ async function fetchGitHubActivity() {
     parsed.data.data.user.login.toLowerCase() !==
       profile.githubUsername.toLowerCase()
   ) {
-    throw new ActivityFetchError("unavailable");
+    throw new ActivityFetchError("invalid-response");
   }
 
   const { repositories, contributionsCollection } = parsed.data.data.user;
@@ -101,7 +101,7 @@ async function fetchGitHubActivity() {
     (days.length === 365 &&
       days.reduce((sum, { count }) => sum + count, 0) !== totalContributions)
   ) {
-    throw new ActivityFetchError("unavailable");
+    throw new ActivityFetchError("invalid-response");
   }
 
   return { publicRepositories: repositories.totalCount, days };
@@ -114,5 +114,8 @@ const load = cacheActivity(
 );
 
 export function getGitHubActivity() {
-  return process.env.GITHUB_TOKEN?.trim() ? load() : Promise.resolve(null);
+  const token = process.env.GITHUB_TOKEN?.trim();
+  return token && token !== "your_github_token_here"
+    ? load()
+    : Promise.resolve({ snapshot: null, error: "missing-token" } as const);
 }

@@ -60,7 +60,7 @@ Copy `.env.example` to `.env.local` when using local overrides. Both variables a
 | `SITE_URL`     | Public production origin such as `https://your-domain.example`. Generates canonical URLs and sitemap entries. If unset on Vercel, the app uses `VERCEL_PROJECT_PRODUCTION_URL` when available. Without a public origin, sitemap entries are omitted. |
 | `GITHUB_TOKEN` | Required for the live GitHub calendar and optional for the rest of the portfolio. Use a fine-grained token with public-repository access and no additional permissions. Store it in `.env.local` or Vercel’s server-side environment variables.      |
 
-Create the token in GitHub under **Settings → Developer settings → Personal access tokens → Fine-grained tokens**, and choose **Public repositories**. The portfolio queries public repository totals and the contribution calendar’s shareable daily counts. [GitHub GraphQL authentication](https://docs.github.com/en/graphql/guides/forming-calls-with-graphql)
+Create the token in GitHub under **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**. Choose your account as the resource owner, select **Public repositories**, and leave the additional repository and account permissions empty. Put the token in `GITHUB_TOKEN` in `.env.local`, then restart Next.js. For Vercel, set the same secret in **Project Settings → Environment Variables** for Production and any Preview environment that needs live activity. The portfolio queries public repository totals and the contribution calendar’s shareable daily counts. [GitHub GraphQL authentication](https://docs.github.com/en/graphql/guides/forming-calls-with-graphql)
 
 ### Live activity data
 
@@ -68,6 +68,7 @@ Create the token in GitHub under **Settings → Developer settings → Personal 
 - LeetCode uses its unofficial, publicly reachable GraphQL interface with account and calendar queries. It needs no credential. The interface can change or become rate-limited. Solved counts represent unique accepted problems, and calendar counts represent submissions.
 - Both calendars cover the current UTC date and the preceding 364 calendar dates. LeetCode requests both calendar years when the window crosses New Year. An omitted entry in a successfully retrieved LeetCode year means zero submissions. A missing year or missing GitHub date is shown as unavailable. Period totals and streaks are calculated only from complete windows. A confirmed zero today allows yesterday’s streak to remain current.
 - Successful snapshots revalidate on access after one hour through the Next.js Data Cache. Each card shows when its snapshot was fetched. A failed refresh can leave a previous snapshot visible with a stale label. Cold failures show the public profile link and an unavailable state.
+- The Next.js server needs outbound HTTPS access to `api.github.com` and `leetcode.com`. A local `EACCES` connection error points to the server process’s network permissions. Run the development server in a network-enabled shell. Activity logs record a provider, failure category, and any HTTP status.
 
 ## Updating content
 

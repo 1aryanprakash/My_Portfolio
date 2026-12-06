@@ -6,6 +6,7 @@ import { buildActivityCalendar } from "@/lib/activity-calendar";
 import {
   ActivityCard,
   ActivityMetrics,
+  ActivityUnavailable,
   calendarMetrics,
 } from "@/components/activity/activity-card";
 import { ContributionHeatmap } from "@/components/activity/contribution-heatmap";
@@ -37,7 +38,7 @@ const formatDate = new Intl.DateTimeFormat("en", {
 
 export async function GitHub() {
   await connection();
-  const { count, repos, events, activity, limited } = await getGitHub();
+  const { count, repos, events, activity, activityError } = await getGitHub();
   const calendar =
     activity && buildActivityCalendar(activity.data.days, new Date());
   const metrics = calendar
@@ -68,11 +69,10 @@ export async function GitHub() {
           unit="contribution"
         />
       ) : (
-        <p className="activity-note">
-          {limited
-            ? "Live GitHub data is temporarily rate limited."
-            : "The live GitHub contribution calendar is unavailable."}
-        </p>
+        <ActivityUnavailable
+          platform="GitHub"
+          reason={activityError ?? "unavailable"}
+        />
       )}
       {(featured.length > 0 || recent.length > 0) && (
         <details className="activity-details">

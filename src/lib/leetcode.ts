@@ -6,7 +6,9 @@ import { activityPeriod, rollingDates, utcDate } from "@/lib/activity-calendar";
 import { ActivityFetchError, fetchActivityGraphQL } from "@/lib/activity-http";
 
 const count = z.number().int().nonnegative();
-const calendar = z.object({ submissionCalendar: z.string() }).nullable();
+const calendar = z
+  .object({ submissionCalendar: z.string().nullable() })
+  .nullable();
 const response = z.object({
   data: z.object({
     matchedUser: z.object({
@@ -37,16 +39,16 @@ function parseCalendar(
   calendar: z.infer<typeof response>["data"]["matchedUser"]["current"],
   year: number,
 ) {
-  if (!calendar) return undefined;
+  if (!calendar || calendar.submissionCalendar === null) return undefined;
   let json: unknown;
   try {
     json = JSON.parse(calendar.submissionCalendar);
   } catch {
-    throw new ActivityFetchError("unavailable");
+    throw new ActivityFetchError("invalid-response");
   }
 
   const result = timestampCounts.safeParse(json);
-  if (!result.success) throw new ActivityFetchError("unavailable");
+  if (!result.success) throw new ActivityFetchError("invalid-response");
 
   const days = new Map<string, number>();
   for (const [value, submissions] of Object.entries(result.data)) {
@@ -57,10 +59,10 @@ function parseCalendar(
       timestamp % 86_400 !== 0 ||
       instant.getUTCFullYear() !== year
     ) {
-      throw new ActivityFetchError("unavailable");
+      throw new ActivityFetchError("invalid-response");
     }
     const date = utcDate(instant);
-    if (days.has(date)) throw new ActivityFetchError("unavailable");
+    if (days.has(date)) throw new ActivityFetchError("invalid-response");
     days.set(date, submissions);
   }
   return days;
@@ -83,7 +85,7 @@ async function fetchLeetCodeActivity() {
     parsed.data.data.matchedUser.username.toLowerCase() !==
       leetcode.username.toLowerCase()
   ) {
-    throw new ActivityFetchError("unavailable");
+    throw new ActivityFetchError("invalid-response");
   }
 
   const { submitStatsGlobal, profile, current, previous } =
@@ -105,7 +107,7 @@ async function fetchLeetCodeActivity() {
     hard === undefined ||
     solved !== easy + medium + hard
   ) {
-    throw new ActivityFetchError("unavailable");
+    throw new ActivityFetchError("invalid-response");
   }
 
   const currentDays = parseCalendar(current, last);

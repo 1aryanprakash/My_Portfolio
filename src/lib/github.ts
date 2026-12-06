@@ -109,9 +109,9 @@ async function github<T>(
 export async function getGitHub() {
   const activityRequest = getGitHubActivity();
   const [account, repos, events, activity] = await Promise.all([
-    activityRequest.then((result) =>
-      result
-        ? { data: { public_repos: result.data.publicRepositories } }
+    activityRequest.then(({ snapshot }) =>
+      snapshot
+        ? { data: { public_repos: snapshot.data.publicRepositories } }
         : github(`/users/${user}`, accountSchema),
     ),
     github(
@@ -136,9 +136,7 @@ export async function getGitHub() {
             (event) => event.public && isPortfolioRepository(event.repo.name),
           )
         : undefined,
-    activity,
-    limited: [account, repos, events].some(
-      (result) => result && "error" in result && result.error === "rate-limit",
-    ),
+    activity: activity.snapshot,
+    activityError: activity.error,
   };
 }
