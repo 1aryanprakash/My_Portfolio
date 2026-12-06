@@ -16,6 +16,8 @@ export function InteractiveDotBackground() {
     let frame: number | null = null;
     let x = 0;
     let y = 0;
+    let paintedX: number | undefined;
+    let paintedY: number | undefined;
 
     const hide = () => {
       if (frame !== null) {
@@ -38,8 +40,12 @@ export function InteractiveDotBackground() {
 
       frame = requestAnimationFrame(() => {
         frame = null;
-        element.style.setProperty("--dot-x", `${x}px`);
-        element.style.setProperty("--dot-y", `${y}px`);
+        if (x !== paintedX || y !== paintedY) {
+          element.style.setProperty("--dot-x", `${x}px`);
+          element.style.setProperty("--dot-y", `${y}px`);
+          paintedX = x;
+          paintedY = y;
+        }
         if (!element.dataset.active) element.dataset.active = "true";
       });
     };

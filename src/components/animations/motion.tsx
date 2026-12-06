@@ -14,10 +14,14 @@ export function Reveal({
   children,
   className,
   kind = "section",
+  as = "div",
+  index = 0,
 }: {
   children: React.ReactNode;
   className?: string;
   kind?: "hero" | "section" | "card" | "page";
+  as?: "div" | "header";
+  index?: number;
 }) {
   if (kind === "hero" || kind === "page") {
     return (
@@ -31,16 +35,25 @@ export function Reveal({
       </m.div>
     );
   }
+  const Element = as === "header" ? m.header : m.div;
   return (
-    <m.div
-      className={className}
-      initial={{ y: 5 }}
-      whileInView={{ y: 0 }}
+    <Element
+      className={className ? `scroll-reveal ${className}` : "scroll-reveal"}
+      initial={{ opacity: 0.86, y: 8 }}
+      whileInView={{
+        opacity: 1,
+        y: 0,
+        transition: {
+          duration: 0.32,
+          delay: (index % 3) * 0.045,
+          ease: "easeOut",
+        },
+      }}
       whileHover={kind === "card" ? { y: -3 } : undefined}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.2 }}
     >
       {children}
-    </m.div>
+    </Element>
   );
 }

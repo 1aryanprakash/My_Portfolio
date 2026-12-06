@@ -185,6 +185,7 @@ export function ContributionHeatmap({
       <div className="activity-heatmap" ref={surface}>
         <div
           className="activity-heatmap-scroll"
+          data-lenis-prevent-horizontal
           ref={scrollArea}
           onScroll={() => {
             const focused = targetCell(document.activeElement);

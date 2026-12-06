@@ -8,8 +8,8 @@ export function Skills() {
     <section id="skills" className="shell section" tabIndex={-1}>
       <SectionHeading title="Technical Skills" />
       <div className="skills-grid">
-        {skillGroups.map(({ name, icon: CategoryIcon, items }) => (
-          <Reveal key={name}>
+        {skillGroups.map(({ name, icon: CategoryIcon, items }, index) => (
+          <Reveal key={name} index={index}>
             <article className="panel panel-pad">
               <h3>
                 <CategoryIcon size={19} aria-hidden="true" />

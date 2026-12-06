@@ -1,31 +1,39 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navigation } from "@/data/portfolio";
 
 export function useActiveSection(enabled: boolean) {
   const [section, setSection] = useState<string>("home");
+  const active = useRef("home");
 
   useEffect(() => {
     if (!enabled) return;
     let frame = 0;
     const update = () => {
+      frame = 0;
       const mark = Math.min(180, window.innerHeight * 0.28);
-      const sections = navigation.flatMap(({ id }) => {
-        const node = document.getElementById(id);
-        return node ? [{ id, top: node.getBoundingClientRect().top }] : [];
-      });
       const atBottom =
         Math.ceil(window.scrollY + window.innerHeight) >=
         document.documentElement.scrollHeight - 2;
-      const current = sections
-        .filter(({ top }) => top <= mark)
-        .sort((a, b) => b.top - a.top)[0];
-      setSection(atBottom ? "contact" : (current?.id ?? "home"));
+      let closest = -Infinity;
+      let next = atBottom ? "contact" : "home";
+      if (!atBottom) {
+        for (const { id } of navigation) {
+          const top = document.getElementById(id)?.getBoundingClientRect().top;
+          if (top !== undefined && top <= mark && top > closest) {
+            closest = top;
+            next = id;
+          }
+        }
+      }
+      if (next !== active.current) {
+        active.current = next;
+        setSection(next);
+      }
     };
     const schedule = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(update);
+      if (!frame) frame = requestAnimationFrame(update);
     };
     schedule();
     window.addEventListener("scroll", schedule, { passive: true });

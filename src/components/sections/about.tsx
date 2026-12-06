@@ -18,8 +18,8 @@ import { SectionHeading } from "./section-heading";
 export function About() {
   return (
     <section id="about" tabIndex={-1} className="shell section">
+      <SectionHeading title="About Me" />
       <Reveal>
-        <SectionHeading title="About Me" />
         <div className="about-layout">
           <div className="prose-block">
             {profile.about.map((paragraph) => (

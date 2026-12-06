@@ -14,8 +14,8 @@ export function Projects() {
         description="Full-stack applications, backend systems, and the engineering decisions behind them."
       />
       <div className="project-grid">
-        {projects.map((project) => (
-          <Reveal key={project.slug} kind="card">
+        {projects.map((project, index) => (
+          <Reveal key={project.slug} kind="card" index={index}>
             <article className="panel project-card">
               <ProjectCover project={project} />
               <div className="project-body">

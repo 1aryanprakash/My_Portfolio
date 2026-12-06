@@ -3,6 +3,7 @@ import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { profile } from "@/data/portfolio";
 import { buttonVariants } from "@/components/ui/button";
 import { CopyEmail } from "@/components/ui/copy-email";
+import { Reveal } from "@/components/animations/motion";
 
 export function Contact() {
   const email = profile.email;
@@ -10,7 +11,7 @@ export function Contact() {
 
   return (
     <section className="shell section" id="contact" tabIndex={-1}>
-      <div className="contact">
+      <Reveal className="contact">
         <h2>Let&apos;s Build Something Together</h2>
         <p>{profile.contact}</p>
         <div className="contact-links">
@@ -57,7 +58,7 @@ export function Contact() {
             </a>
           )}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

@@ -1,3 +1,5 @@
+import { Reveal } from "@/components/animations/motion";
+
 export function SectionHeading({
   title,
   label,
@@ -8,10 +10,10 @@ export function SectionHeading({
   description?: string;
 }) {
   return (
-    <header className="section-heading">
+    <Reveal as="header" className="section-heading">
       {label && <span className="eyebrow">{label}</span>}
       <h2>{title}</h2>
       {description && <p>{description}</p>}
-    </header>
+    </Reveal>
   );
 }

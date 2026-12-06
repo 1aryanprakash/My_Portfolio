@@ -7,6 +7,7 @@ import { Navigation } from "@/components/layout/navigation";
 import { Footer } from "@/components/layout/footer";
 import { InteractiveDotBackground } from "@/components/layout/interactive-dot-background";
 import { MotionProvider } from "@/components/animations/motion";
+import { SmoothScroll } from "@/components/animations/smooth-scroll";
 import "./globals.css";
 
 const title = `${profile.name} | ${profile.title}`;
@@ -38,6 +39,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dark"
+      data-scroll-behavior="smooth"
       className={`${GeistSans.variable} ${GeistMono.variable}`}
       suppressHydrationWarning
     >
@@ -45,6 +47,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: bootTheme }} />
       </head>
       <body>
+        <SmoothScroll />
         <InteractiveDotBackground />
         <div id="top" tabIndex={-1} />
         <a className="skip-link" href="#main-content">

@@ -55,6 +55,8 @@ body {
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  overflow: clip;
+  contain: strict;
   background-image: radial-gradient(
     circle at center,
     color-mix(in srgb, var(--text) 13%, transparent) 0.8px,
@@ -64,10 +66,18 @@ body {
 }
 @media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
   .interactive-dot-background::after {
+    --dot-radius: 220px;
     content: "";
     position: absolute;
-    inset: 0;
+    inset: 0 auto auto 0;
+    width: calc(2 * var(--dot-radius));
+    aspect-ratio: 1;
     opacity: 0;
+    transform: translate3d(
+      calc(var(--dot-x, 0px) - var(--dot-radius)),
+      calc(var(--dot-y, 0px) - var(--dot-radius)),
+      0
+    );
     background-image: radial-gradient(
       circle at center,
       var(--accent) 0.85px,
@@ -75,8 +85,10 @@ body {
       transparent 3.4px
     );
     background-size: var(--dot-matrix-spacing) var(--dot-matrix-spacing);
+    background-position: calc(var(--dot-radius) - var(--dot-x, 0px))
+      calc(var(--dot-radius) - var(--dot-y, 0px));
     mask-image: radial-gradient(
-      circle 220px at var(--dot-x, 50%) var(--dot-y, 50%),
+      circle var(--dot-radius),
       #000 0%,
       rgb(0 0 0 / 76%) 26%,
       rgb(0 0 0 / 34%) 56%,
@@ -1631,6 +1643,10 @@ main[id] {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
   *,
   *::before,
